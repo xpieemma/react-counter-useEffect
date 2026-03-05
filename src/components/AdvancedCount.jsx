@@ -79,7 +79,10 @@ useEffect (() => {
             })
         } 
          if (e.key === "ArrowDown"){
-            decrement();
+            setCount(prev => {
+                const newValue = prev +stepReference.current;
+                setHistory(prev => [...prev, newValue]);
+                return newValue;
             })
         }
     };
