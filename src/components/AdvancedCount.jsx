@@ -63,7 +63,7 @@ const timer = setTimeout(() => {
     setSaved(true);
     }, 890);
    return ()=> clearTimeout (timer);
-}, [count, history]) 
+}, [count]) 
 
 useEffect (() => {
     const handleKeyDown = (e) => {
