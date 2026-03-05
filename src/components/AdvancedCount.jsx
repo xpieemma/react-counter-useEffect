@@ -116,7 +116,6 @@ useEffect (() => {
                 <h5 style={{color: "green"}}>Changes saved.</h5>
             )}
             
-            <h4>Changes saved {step}</h4>  
             <h4>Count History:</h4>
             <ul style={{paddingLeft:0, listStyleType: "none"}}> {history.map((value, index) =>
             (<li key={index}>{value}</li>))}
