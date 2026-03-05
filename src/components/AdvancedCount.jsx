@@ -1,128 +1,168 @@
-import {useState, useEffect, useCallback} from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 
 function AdvancedCount() {
-const [count, setCount] = useState(() =>{
+  const [count, setCount] = useState(() => {
     const saved = localStorage.getItem("myCount");
     const val = Number(saved);
     return Number.isFinite(val) ? val : 0;
-});
-const stepReference = useRef(step);
-const [step, setStep] = useState(1);
-const [history, setHistory] = useState([count]);
+  });
 
+  const [step, setStep] = useState(1);
+  const [history, setHistory] = useState([count]);
+  const stepReference = useRef(step);
 
-const [isSaving, setIsSaving] = useState(false);
-const [saved, setSaved] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
 
+  const addIncrement = useCallback(() => {
+    const aValue = count + step;
 
-
-
-const addIncrement = useCallback (() => {
-
-   
-        const aValue = count + step;
-    
     setIsSaving(true);
     setSaved(false);
-    
+
     setCount(aValue);
-    setHistory(prev => [...prev, aValue])
-    
-    
+    setHistory((prev) => [...prev, aValue]);
+
     // setCount(prev => {
     //     const aValue = prev + step;
     //     setHistory (el => [...el, aValue]);
     //     return aValue;
     // });
+  }, [count, step]);
 
-}, [count, step]);
-
-const  addDecrement = useCallback( () => {
+  const addDecrement = useCallback(() => {
     const aValue = count - step;
     setCount(aValue);
-    setHistory(prev => [...prev, aValue])
+    setHistory((prev) => [...prev, aValue]);
 
     // setCount(prev => {
     //     const aValue = prev - step;
     //     setHistory (el => [...el, aValue]);
     //     return aValue;
     // });
-}, [count, step]);
+  }, [count, step]);
 
-
-function reset() {
+  function reset() {
     setCount(0);
     setHistory([0]);
-}
+  }
 
-useEffect(() => {
-const timer = setTimeout(() => {
-    localStorage.setItem("myCount", count);
-    localStorage.setItem("myHistory", JSON.stringify(history));
-    setIsSaving(false);
-    setSaved(true);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      localStorage.setItem("myCount", count);
+      localStorage.setItem("myHistory", JSON.stringify(history));
+      setIsSaving(false);
+      setSaved(true);
     }, 890);
-   return ()=> clearTimeout (timer);
-}, [count]) 
+    return () => clearTimeout(timer);
+  }, [count]);
 
-useEffect(() => {
+  useEffect(() => {
     stepReference.current = step;
-}, [step]);
+  }, [step]);
 
-useEffect (() => {
+  useEffect(() => {
     const handleKeyDown = (e) => {
-        if (e.key === "ArrowUp") {
-            setCount(prev => {
-                const newValue = prev -stepReference.current;
-                setHistory(prev => [...prev, newValue]);
-                return newValue;
-            })
-        } 
-         if (e.key === "ArrowDown"){
-            setCount(prev => {
-                const newValue = prev +stepReference.current;
-                setHistory(prev => [...prev, newValue]);
-                return newValue;
-            })
-        }
+      if (e.key === "ArrowUp") {
+        setCount((prev) => {
+          const newValue = prev - stepReference.current;
+          setHistory((prev) => [...prev, newValue]);
+          return newValue;
+        });
+      }
+      if (e.key === "ArrowDown") {
+        setCount((prev) => {
+          const newValue = prev + stepReference.current;
+          setHistory((prev) => [...prev, newValue]);
+          return newValue;
+        });
+      }
     };
     document.addEventListener("keydown", handleKeyDown);
 
-    return () =>{
-        document.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
     };
+  }, []);
 
-},[])
+  return (
+    <div>
+      <h2>Counter</h2>
+      <div style={{ fontSize: "2em", textAlign: "center", margin: "20px 0px" }}>
+        Current Count: {count}
+      </div>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          gap: "10px",
+          alignItems: "center",
+          margin: "20px 0px",
+        }}
+      >
+        <button
+          style={{ background: "none", border: "none" }}
+          onClick={addIncrement}
+        >
+          Increment
+        </button>
+        <button
+          style={{ background: "none", border: "none" }}
+          onClick={addDecrement}
+        >
+          Decrement
+        </button>
+        <button
+          style={{ background: "rgb(244, 67, 54)", color: "white" }}
+          onClick={reset}
+        >
+          Reset
+        </button>
+      </div>
+      <div style={{ marginBottom: "20px", textAlign: "center" }}>
+        <label htmlFor="stepInput">Step Value :</label>
+        <input
+          id="stepInput"
+          min="1"
+          style={{ padding: "8px", width: "80px", border: "none" }}
+          type="number"
+          value={step}
+          onChange={(e) => {
+            setStep(Number(e.target.value));
+          }}
+        />
+      </div>
 
-    return (
-        <div>
-            <h2>Counter</h2>
-            <div style={{fontSize : "2em", textAlign: "center", margin: "20px 0px"
-            }}>Current Count: {count}</div>
-            <div> 
-            <button onClick={addIncrement}>Increment</button>
-            <button onClick={addDecrement}>Decrement</button>
-            <button style ={{background : "rgb(244, 67, 54)", color : "white"}} onClick={reset}>Reset</button> 
-            </div>
-            <div style={{marginBottom: "20px", textAlign: "center"}}><label htmlFor="stepInput">Step Value :</label>
-            <input  id="stepInput" min="1" style={{padding : "8px", width: "80px", border: "none"}}  type="number" value={step} onChange={(e) => {setStep(Number(e.target.value))}} />
-            </div>
+      {isSaving && (
+        <span style={{ color: "orange" }}> Saving to localStorage...</span>
+      )}
 
-            {isSaving && (
-                <h5 style={{color:"orange"}}> Saving to localStorage...</h5>
-            )}
-
-            {saved && !isSaving && (
-                <h5 style={{color: "green"}}>Changes saved.</h5>
-            )}
-            
-            <h4>Count History:</h4>
-            <ul style={{paddingLeft:0, listStyleType: "none"}}> {history.map((value, index) =>
-            (<li key={index}>{value}</li>))}
-            </ul>
-            
-        </div>
-    )
+      {saved && !isSaving && (
+        <span style={{ textItalic: "italic", textAlign: "center" }}>
+          Changes saved.
+        </span>
+      )}
+      <ul style={{ paddingLeft: 0, listStyleType: "none", textAlign: "left" }}>
+        <span style={{ textAlign: "left" }}>Count History:</span>
+        <hr style={{ color: "fadedgray", opacity: 0.2 }} width="100%" />
+        {history.map((value, index) => (
+          <li
+            key={index}
+            style={{
+              borderBottom:
+                index < history.length - 1 ? "1px dotted #ccc" : "none",
+              padding: "4px 0",
+            }}
+          >
+            {value}
+          </li>
+        ))}
+      </ul>
+      <p style={{ fontSize: "0.9em", color: "#666", marginTop: "5px" }}>
+        Use ArrowUp to increment and ArrowDown to decrement by {step}
+      </p>
+    </div>
+  );
 }
 
-export default AdvancedCount
+export default AdvancedCount;
