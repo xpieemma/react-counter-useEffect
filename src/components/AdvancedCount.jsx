@@ -6,7 +6,7 @@ const [count, setCount] = useState(() =>{
     const val = Number(saved);
     return Number.isFinite(val) ? val : 0;
 });
-
+const stepReference = useRef(step);
 const [step, setStep] = useState(1);
 const [history, setHistory] = useState([count]);
 
@@ -65,13 +65,22 @@ const timer = setTimeout(() => {
    return ()=> clearTimeout (timer);
 }, [count]) 
 
+useEffect(() => {
+    stepReference.current = step;
+}, [step]);
+
 useEffect (() => {
     const handleKeyDown = (e) => {
         if (e.key === "ArrowUp") {
-            addIncrement();
+            setCount(prev => {
+                const newValue = prev -stepReference.current;
+                setHistory(prev => [...prev, newValue]);
+                return newValue;
+            })
         } 
          if (e.key === "ArrowDown"){
-            addDecrement();
+            decrement();
+            })
         }
     };
     document.addEventListener("keydown", handleKeyDown);
@@ -80,7 +89,7 @@ useEffect (() => {
         document.removeEventListener("keydown", handleKeyDown);
     };
 
-}, [addIncrement, addDecrement])
+},[])
 
     return (
         <div>
