@@ -9,10 +9,6 @@ function App() {
   return (
     <>
     <AdvancedCount />
-    <hr/>
-     <hr/>
-      <hr/>
-    <SearchComponent/>
     </>
   )
 }
