@@ -65,14 +65,14 @@ function AdvancedCount() {
     const handleKeyDown = (e) => {
       if (e.key === "ArrowUp") {
         setCount((prev) => {
-          const newValue = prev - stepReference.current;
+          const newValue = prev + stepReference.current;
           setHistory((prev) => [...prev, newValue]);
           return newValue;
         });
       }
       if (e.key === "ArrowDown") {
         setCount((prev) => {
-          const newValue = prev + stepReference.current;
+          const newValue = prev - stepReference.current;
           setHistory((prev) => [...prev, newValue]);
           return newValue;
         });
