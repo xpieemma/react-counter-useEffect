@@ -86,10 +86,10 @@ function AdvancedCount() {
   }, []);
 
   return (
-    <div>
+    <div style={{ border : ".5px solid #AAA", padding: "16px", borderRadius : "8px" }}>
       <h2>Counter</h2>
       <div style={{ fontSize: "2em", textAlign: "center", margin: "20px 0px" }}>
-        Current Count: {count}
+        Current Count: <strong>{count}</strong>
       </div>
       <div
         style={{
@@ -101,13 +101,14 @@ function AdvancedCount() {
         }}
       >
         <button
-          style={{ background: "none", border: "none" }}
+          style={{ background: "none", border: "none", outline: "none", boxShadow: "none"
+           }}
           onClick={addIncrement}
         >
           Increment
         </button>
         <button
-          style={{ background: "none", border: "none" }}
+          style={{background: "none", border: "none", outline: "none", boxShadow: "none" }}
           onClick={addDecrement}
         >
           Decrement
@@ -138,9 +139,9 @@ function AdvancedCount() {
       )}
 
       {saved && !isSaving && (
-        <span style={{ textItalic: "italic", textAlign: "center" }}>
+        <i>
           Changes saved.
-        </span>
+        </i>
       )}
       <ul style={{ paddingLeft: 0, listStyleType: "none", textAlign: "left" }}>
         <span style={{ textAlign: "left" }}>Count History:</span>
